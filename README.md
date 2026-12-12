@@ -38,3 +38,16 @@ Pré-requisitos: SDK .NET 10, MySQL e Visual Studio compatível ou terminal.
 Arquitetura MVC, injeção de dependências, separação da persistência, modelagem de usuários, autenticação e versionamento com Git.
 
 Projeto educacional; não destinado a uso em produção.
+
+## Validação funcional
+
+Testes manuais realizados pelo autor em ambiente local em 12/12/2026, utilizando um banco MySQL já configurado:
+
+- [x] Compilação sem erros
+- [x] Cadastro de usuário
+- [x] Login com credenciais válidas
+- [x] Logout
+- [x] Rejeição de e-mail duplicado
+- [x] Rejeição de senha incorreta
+
+A instalação em um banco recém-criado e os testes automatizados ainda não foram verificados. Esta validação funcional não equivale a uma auditoria de segurança.

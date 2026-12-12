@@ -1,32 +1,40 @@
-# ProjetoLogin2B
+# Sistema de Cadastro e Login | User Authentication
 
-Sistema de cadastro e autenticação de usuários desenvolvido como atividade escolar.
-
-## Tecnologias utilizadas
-
-- C#
-- ASP.NET Core MVC
-- .NET 10
-- MySQL
-- HTML, CSS e Bootstrap
-- Git e GitHub
+Aplicação web acadêmica em C# para estudar cadastro de usuários, autenticação e persistência de dados com ASP.NET Core MVC e MySQL.
 
 ## Funcionalidades
 
-- Cadastro de usuários
-- Login e logout
-- Armazenamento de usuários no MySQL
-- Proteção de senhas por hash
-- Autenticação por cookies
-- Controle de acesso a páginas restritas
+- Cadastro com nome, e-mail e senha e verificação de e-mail duplicado.
+- Login, logout e controle de acesso à página autenticada.
+- Hash de senhas com `PasswordHasher`.
+- Autenticação por cookies e consultas SQL parametrizadas.
+- Acesso assíncrono ao banco de dados.
 
-## Como executar
+## Tecnologias
 
-1. Executar o arquivo script.txt no MySQL.
-2. Abrir a solução ProjetoLogin2B.slnx no Visual Studio.
-3. Configurar a conexão com o MySQL utilizando os Segredos do Usuário.
-4. Executar o projeto pressionando F5.
+C# · .NET 10 · ASP.NET Core MVC · Razor · MySQL · HTML · CSS · Bootstrap · Git
 
-## Versionamento
+## Arquitetura
 
-O projeto utiliza as branches main e dev, seguindo o padrão de commits semânticos.
+| Componente | Responsabilidade |
+| --- | --- |
+| Controllers | Receber requisições e coordenar a autenticação |
+| Models | Representar usuários e dados de login |
+| Repositories | Consultar e persistir dados no MySQL |
+| Views | Exibir as interfaces de cadastro e login |
+
+## Execução local
+
+Pré-requisitos: SDK .NET 10, MySQL e Visual Studio compatível ou terminal.
+
+1. Clone o repositório.
+2. Revise e execute o script de criação do banco em [script.txt](script.txt) em um ambiente de desenvolvimento.
+3. Na pasta `ProjetoLogin2B`, configure `ConnectionStrings:Connection` com User Secrets ou variável de ambiente. Use credenciais do seu banco local e não as publique.
+4. Execute `dotnet restore` e `dotnet run` na pasta do projeto, ou abra a solução `ProjetoLogin2B.slnx` no Visual Studio.
+5. Abra o endereço local exibido no terminal.
+
+## Aprendizados
+
+Arquitetura MVC, injeção de dependências, separação da persistência, modelagem de usuários, autenticação e versionamento com Git.
+
+Projeto educacional; não destinado a uso em produção.

@@ -4,7 +4,8 @@ using ProjetoLogin2B.Repositories;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+    options.Filters.Add(new Microsoft.AspNetCore.Mvc.AutoValidateAntiforgeryTokenAttribute()));
 
 //REGISTAR O REPOSITÓRIO
 builder.Services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();

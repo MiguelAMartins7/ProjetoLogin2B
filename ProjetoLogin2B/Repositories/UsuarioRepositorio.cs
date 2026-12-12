@@ -44,10 +44,10 @@ namespace ProjetoLogin2B.Repositories
                 // Retorna true se pelo menos uma linha foi inserida (cadastro realizado com sucesso), caso contrário false
                 return linhasAfetadas > 0;
             }
-            catch (Exception ex)
+            catch (MySqlException ex) when (ex.Number == 1062)
             {
-                // Se der erro, ele vai parar aqui e mostrar exatamente o motivo
-                throw new Exception($"Erro detalhado no MySQL: {ex.Message}");
+                // O índice UNIQUE também protege contra cadastros simultâneos.
+                return false;
             }
         }
         // Método assíncrono para buscar um usuário no banco de dados através do seu e-mail
@@ -73,9 +73,9 @@ namespace ProjetoLogin2B.Repositories
                 return new UsuarioModel
                 {
                     Id = Convert.ToInt32(reader["Id"]), // Converte com segurança o ID para inteiro
-                    Nome = reader["Nome"].ToString(), // Obtém o nome como string
-                    Email = reader["Email"].ToString(), // Obtém o e-mail como string
-                    SenhaHash = reader["SenhaHash"].ToString()    // Obtém o hash da senha como string
+                    Nome = reader["Nome"].ToString() ?? string.Empty, // Obtém o nome como string
+                    Email = reader["Email"].ToString() ?? string.Empty, // Obtém o e-mail como string
+                    SenhaHash = reader["SenhaHash"].ToString() ?? string.Empty    // Obtém o hash da senha como string
                 };
             }
             // Se nenhum usuário for encontrado com esse e-mail, retorna null

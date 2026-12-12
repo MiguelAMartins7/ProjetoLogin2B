@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using ProjetoLogin2B.Models;
 using ProjetoLogin2B.Repositories;
 using System.Security.Claims;
+using System.ComponentModel.DataAnnotations;
 
 namespace ProjetoLogin2B.Controllers
 {
@@ -36,6 +37,18 @@ namespace ProjetoLogin2B.Controllers
                 // Armazena uma mensagem de erro temporária para exibir na tela
                 ViewBag.Erro = "Preencha todos os campos.";
                 // Retorna para a mesma View de registro exibindo o erro
+                return View();
+            }
+            nome = nome.Trim();
+            email = email.Trim();
+            if (nome.Length > 50 || email.Length > 100 || !new EmailAddressAttribute().IsValid(email))
+            {
+                ViewBag.Erro = "Informe um nome e e-mail válidos.";
+                return View();
+            }
+            if (senha.Length < 8 || senha.Length > 128)
+            {
+                ViewBag.Erro = "A senha deve ter entre 8 e 128 caracteres.";
                 return View();
             }
             // Consulta no banco de dados se já existe um usuário cadastrado com o e-mail informado
